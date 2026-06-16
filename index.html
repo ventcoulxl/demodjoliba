@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tableau de bord de gestion du Djoliba Athletic Club — Club omnisports le plus titré du Mali, fondé en 1960 à Bamako.">
+  <title>Djoliba A.C — Tableau de Bord de Gestion</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ━━━━ SIDEBAR TOGGLE (Mobile) ━━━━ -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
+  <i class="fas fa-bars"></i>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     APP LAYOUT
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="app-layout">
+
+  <!-- ━━━━ SIDEBAR ━━━━ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="crest">
+        <svg viewBox="0 0 90 108" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shield body -->
+          <path d="M45 2 L88 18 L88 60 Q88 90 45 106 Q2 90 2 60 L2 18 Z" 
+                fill="#2E8B1E" stroke="#CC1E1E" stroke-width="3"/>
+          <!-- Inner shield -->
+          <path d="M45 8 L82 22 L82 58 Q82 85 45 100 Q8 85 8 58 L8 22 Z" 
+                fill="#1A6B0E" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <!-- Bull silhouette -->
+          <g transform="translate(22, 32) scale(0.55)" fill="#D4A017" opacity="0.9">
+            <!-- Body -->
+            <ellipse cx="42" cy="52" rx="30" ry="20"/>
+            <!-- Head -->
+            <circle cx="72" cy="40" r="14"/>
+            <!-- Left Horn -->
+            <path d="M64 30 Q58 14 50 10" stroke="#D4A017" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Right Horn -->
+            <path d="M78 28 Q84 14 90 10" stroke="#D4A017" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Legs -->
+            <rect x="20" y="66" width="6" height="20" rx="3"/>
+            <rect x="32" y="66" width="6" height="20" rx="3"/>
+            <rect x="50" y="66" width="6" height="20" rx="3"/>
+            <rect x="62" y="66" width="6" height="20" rx="3"/>
+            <!-- Tail -->
+            <path d="M12 48 Q4 36 8 28" stroke="#D4A017" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Club name - top -->
+          <text x="45" y="24" text-anchor="middle" fill="white" font-family="Poppins,sans-serif" 
+                font-size="8" font-weight="700" letter-spacing="1.5">DJOLIBA A.C</text>
+          <!-- Club Omnisports - bottom -->
+          <text x="45" y="92" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Poppins,sans-serif" 
+                font-size="5.5" font-weight="500">Club Omnisports</text>
+          <!-- Year -->
+          <text x="45" y="100" text-anchor="middle" fill="#D4A017" font-family="Poppins,sans-serif" 
+                font-size="7" font-weight="700">1960</text>
+        </svg>
+      </div>
+      <h2>Djoliba A.C</h2>
+      <p>Club Omnisports • Bamako</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+        <i class="fas fa-home"></i> <span>Tableau de bord</span>
+      </div>
+      <div class="nav-item" data-page="effectif" onclick="navigateTo('effectif')">
+        <i class="fas fa-users"></i> <span>Effectif & Joueurs</span>
+      </div>
+      <div class="nav-item" data-page="calendrier" onclick="navigateTo('calendrier')">
+        <i class="fas fa-calendar-alt"></i> <span>Calendrier & Matchs</span>
+      </div>
+      <div class="nav-item" data-page="palmares" onclick="navigateTo('palmares')">
+        <i class="fas fa-trophy"></i> <span>Palmarès & Titres</span>
+      </div>
+      <div class="nav-item" data-page="finances" onclick="navigateTo('finances')">
+        <i class="fas fa-coins"></i> <span>Finances</span>
+      </div>
+      <div class="nav-item" data-page="infirmerie" onclick="navigateTo('infirmerie')">
+        <i class="fas fa-briefcase-medical"></i> <span>Infirmerie</span>
+      </div>
+      <div class="nav-item" data-page="parametres" onclick="navigateTo('parametres')">
+        <i class="fas fa-cog"></i> <span>Paramètres</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="season-badge">
+        <i class="fas fa-futbol"></i> Saison 2025-26
+      </div>
+      <div class="online-indicator">
+        <span class="online-dot"></span> Système en ligne
+      </div>
+    </div>
+  </aside>
+
+  <!-- ━━━━ MAIN CONTENT ━━━━ -->
+  <main class="main-content">
+
+    <!-- ══════════════════════════════════════
+         PAGE 1 — TABLEAU DE BORD
+         ══════════════════════════════════════ -->
+    <section class="page-section active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1><i class="fas fa-chart-line"></i> Tableau de Bord</h1>
+          <p id="currentDate"></p>
+        </div>
+        <div class="page-header-right">
+          <button class="btn-season"><i class="fas fa-futbol"></i> Saison 2025-26</button>
+          <div class="admin-avatar" title="Administrateur">AD</div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="fas fa-trophy"></i></div>
+          <div class="kpi-value"><span class="counter" data-target="26">0</span></div>
+          <div class="kpi-label">Titres Nationaux</div>
+          <div class="kpi-sub">Club le plus titré du Mali</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="fas fa-users"></i></div>
+          <div class="kpi-value"><span class="counter" data-target="28">0</span></div>
+          <div class="kpi-label">Joueurs</div>
+          <div class="kpi-sub">Effectif actuel</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="fas fa-chart-bar"></i></div>
+          <div class="kpi-value" id="kpi-form">8V - 2N - 1D</div>
+          <div class="kpi-label">Forme Actuelle</div>
+          <div class="kpi-sub">11 derniers matchs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="fas fa-futbol"></i></div>
+          <div class="kpi-value"><span class="counter" data-target="24">0</span></div>
+          <div class="kpi-label">Buts Marqués</div>
+          <div class="kpi-sub">Saison en cours</div>
+        </div>
+      </div>
+
+      <!-- Row 2: Bar chart + Donut -->
+      <div class="row row-60-40">
+        <div class="card" style="animation-delay:0.5s">
+          <div class="card-title"><i class="fas fa-chart-bar"></i> Résultats des 8 derniers matchs</div>
+          <div class="chart-container">
+            <canvas id="matchResultsChart"></canvas>
+          </div>
+        </div>
+        <div class="card" style="animation-delay:0.6s">
+          <div class="card-title"><i class="fas fa-chart-pie"></i> Répartition de l'effectif</div>
+          <div class="chart-container" style="max-height:260px; display:flex; align-items:center; justify-content:center;">
+            <canvas id="squadDonutChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Upcoming matches + Top scorers -->
+      <div class="row row-50-50">
+        <div class="card" style="animation-delay:0.7s">
+          <div class="card-title"><i class="fas fa-calendar-day"></i> Prochains Matchs</div>
+          <div class="match-item">
+            <div class="match-opponent-logo" style="background:rgba(204,30,30,0.15);color:#FF6666;border:2px solid #CC1E1E;">SM</div>
+            <div class="match-info">
+              <div class="match-opponent">Stade Malien</div>
+              <div class="match-details"><i class="far fa-calendar"></i> 08 Juin 2026 • Championnat</div>
+            </div>
+            <span class="match-badge badge-home">Domicile</span>
+          </div>
+          <div class="match-item">
+            <div class="match-opponent-logo" style="background:rgba(74,144,217,0.15);color:#6BB5FF;border:2px solid #4A90D9;">US</div>
+            <div class="match-info">
+              <div class="match-opponent">USFAS</div>
+              <div class="match-details"><i class="far fa-calendar"></i> 15 Juin 2026 • Coupe du Mali</div>
+            </div>
+            <span class="match-badge badge-away">Extérieur</span>
+          </div>
+          <div class="match-item">
+            <div class="match-opponent-logo" style="background:rgba(46,139,30,0.15);color:#3AAF28;border:2px solid #2E8B1E;">AM</div>
+            <div class="match-info">
+              <div class="match-opponent">AS Mandé</div>
+              <div class="match-details"><i class="far fa-calendar"></i> 22 Juin 2026 • Championnat</div>
+            </div>
+            <span class="match-badge badge-home">Domicile</span>
+          </div>
+        </div>
+
+        <div class="card" style="animation-delay:0.8s">
+          <div class="card-title"><i class="fas fa-star"></i> Top Buteurs — Saison</div>
+          <div class="scorer-item">
+            <div class="scorer-rank rank-1">1</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Moussa Konaté</div>
+              <div class="scorer-bar-wrapper">
+                <div class="scorer-bar-bg"><div class="scorer-bar-fill" data-width="100"></div></div>
+              </div>
+            </div>
+            <div class="scorer-goals">⚽ 9 buts</div>
+          </div>
+          <div class="scorer-item">
+            <div class="scorer-rank rank-2">2</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Ibrahim Coulibaly</div>
+              <div class="scorer-bar-wrapper">
+                <div class="scorer-bar-bg"><div class="scorer-bar-fill" data-width="78"></div></div>
+              </div>
+            </div>
+            <div class="scorer-goals">⚽ 7 buts</div>
+          </div>
+          <div class="scorer-item">
+            <div class="scorer-rank rank-3">3</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Seydou Traoré</div>
+              <div class="scorer-bar-wrapper">
+                <div class="scorer-bar-bg"><div class="scorer-bar-fill" data-width="56"></div></div>
+              </div>
+            </div>
+            <div class="scorer-goals">⚽ 5 buts</div>
+          </div>
+          <div class="scorer-item">
+            <div class="scorer-rank rank-other">4</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Aliou Diallo</div>
+              <div class="scorer-bar-wrapper">
+                <div class="scorer-bar-bg"><div class="scorer-bar-fill" data-width="44"></div></div>
+              </div>
+            </div>
+            <div class="scorer-goals">⚽ 4 buts</div>
+          </div>
+          <div class="scorer-item">
+            <div class="scorer-rank rank-other">5</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Boubacar Keïta</div>
+              <div class="scorer-bar-wrapper">
+                <div class="scorer-bar-bg"><div class="scorer-bar-fill" data-width="33"></div></div>
+              </div>
+            </div>
+            <div class="scorer-goals">⚽ 3 buts</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE 2 — EFFECTIF & JOUEURS
+         ══════════════════════════════════════ -->
+    <section class="page-section" id="page-effectif">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1><i class="fas fa-users"></i> Effectif & Joueurs</h1>
+          <p>Gestion de l'effectif — Saison 2025-26</p>
+        </div>
+        <div class="page-header-right">
+          <button class="btn-add" onclick="alert('📝 Formulaire d\'ajout de joueur — Fonctionnalité à venir !')">
+            <i class="fas fa-plus"></i> Ajouter un joueur
+          </button>
+        </div>
+      </div>
+
+      <div class="effectif-toolbar">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="playerSearch" placeholder="Rechercher un joueur..." oninput="filterPlayers()">
+        </div>
+        <select class="filter-select" id="filterPosition" onchange="filterPlayers()">
+          <option value="">Tous les postes</option>
+          <option value="GK">Gardien</option>
+          <option value="DEF">Défenseur</option>
+          <option value="MIL">Milieu</option>
+          <option value="ATT">Attaquant</option>
+        </select>
+        <select class="filter-select" id="filterStatus" onchange="filterPlayers()">
+          <option value="">Tous les statuts</option>
+          <option value="Disponible">Disponible</option>
+          <option value="Blessé">Blessé</option>
+          <option value="Suspendu">Suspendu</option>
+        </select>
+        <select class="filter-select" id="filterNationality" onchange="filterPlayers()">
+          <option value="">Toutes nationalités</option>
+          <option value="🇲🇱">Mali 🇲🇱</option>
+          <option value="🇬🇳">Guinée 🇬🇳</option>
+          <option value="🇸🇳">Sénégal 🇸🇳</option>
+        </select>
+      </div>
+
+      <div class="players-grid" id="playersGrid">
+        <!-- Players injected by JS -->
+      </div>
+      <div class="no-results" id="noResults" style="display:none">
+        <i class="fas fa-search"></i>
+        <p>Aucun joueur trouvé</p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE 3 — CALENDRIER & MATCHS
+         ══════════════════════════════════════ -->
+    <section class="page-section" id="page-calendrier">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1><i class="fas fa-calendar-alt"></i> Calendrier & Matchs</h1>
+          <p>Planning des matchs — Saison 2025-26</p>
+        </div>
+        <div class="page-header-right">
+          <button class="btn-primary" onclick="alert('📅 Programmation de match — Fonctionnalité à venir !')">
+            <i class="fas fa-plus"></i> Programmer un match
+          </button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:28px">
+        <div class="calendar-header">
+          <button class="calendar-nav-btn" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+          <h3 id="calendarTitle">Juin 2026</h3>
+          <button class="calendar-nav-btn" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- Calendar injected by JS -->
+        </div>
+      </div>
+
+      <div class="card match-list-section">
+        <div class="card-title"><i class="fas fa-list"></i> Matchs du mois</div>
+        <div id="matchListContainer">
+          <!-- Match list injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE 4 — PALMARÈS & TITRES
+         ══════════════════════════════════════ -->
+    <section class="page-section" id="page-palmares">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1><i class="fas fa-trophy"></i> Palmarès & Titres</h1>
+          <p>L'histoire glorieuse du Djoliba A.C</p>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <div class="palmares-hero">
+        <i class="fas fa-trophy trophy-icon-bg"></i>
+        <div class="trophy-count"><span class="counter" data-target="26">0</span></div>
+        <div class="trophy-label">Titres Nationaux</div>
+      </div>
+
+      <!-- Trophies Grid -->
+      <div class="palmares-grid">
+        <div class="palmares-card">
+          <div class="palmares-card-header">
+            <span class="trophy-icon">🏆</span>
+            <h3>Championnat du Mali</h3>
+            <span class="times">×17</span>
+          </div>
+          <div class="palmares-years">
+            <span class="palmares-year">1966</span>
+            <span class="palmares-year">1969</span>
+            <span class="palmares-year">1970</span>
+            <span class="palmares-year">1973</span>
+            <span class="palmares-year">1975</span>
+            <span class="palmares-year">1976</span>
+            <span class="palmares-year">1979</span>
+            <span class="palmares-year">1986</span>
+            <span class="palmares-year">1990</span>
+            <span class="palmares-year">1991</span>
+            <span class="palmares-year">2002</span>
+            <span class="palmares-year">2003</span>
+            <span class="palmares-year">2008</span>
+            <span class="palmares-year">2010</span>
+            <span class="palmares-year">2012</span>
+            <span class="palmares-year">2017</span>
+            <span class="palmares-year">2021</span>
+          </div>
+        </div>
+        <div class="palmares-card">
+          <div class="palmares-card-header">
+            <span class="trophy-icon">🥇</span>
+            <h3>Coupe du Mali</h3>
+            <span class="times">×9</span>
+          </div>
+          <div class="palmares-years">
+            <span class="palmares-year">1966</span>
+            <span class="palmares-year">1973</span>
+            <span class="palmares-year">1975</span>
+            <span class="palmares-year">1980</span>
+            <span class="palmares-year">1983</span>
+            <span class="palmares-year">1994</span>
+            <span class="palmares-year">2003</span>
+            <span class="palmares-year">2009</span>
+            <span class="palmares-year">2015</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="card" style="margin-bottom:28px">
+        <div class="card-title"><i class="fas fa-clock-rotate-left"></i> Histoire du Club</div>
+        <div class="timeline">
+          <div class="timeline-item stagger-1">
+            <div class="timeline-year">1960</div>
+            <div class="timeline-text">Fondation du Djoliba Athletic Club à Bamako, Mali. Le club adopte les couleurs vert et rouge, symbolisant l'espoir et la passion.</div>
+          </div>
+          <div class="timeline-item stagger-2">
+            <div class="timeline-year">1966</div>
+            <div class="timeline-text">Premier doublé historique — Championnat et Coupe du Mali. Le Djoliba s'impose comme la force dominante du football malien.</div>
+          </div>
+          <div class="timeline-item stagger-3">
+            <div class="timeline-year">1970-1979</div>
+            <div class="timeline-text">Décennie dorée avec 5 titres de champion. Le club forge sa légende et devient le plus populaire du Mali.</div>
+          </div>
+          <div class="timeline-item stagger-4">
+            <div class="timeline-year">1986-1991</div>
+            <div class="timeline-text">Retour au sommet avec 3 championnats en 6 ans. Une nouvelle génération de joueurs talentueux émerge.</div>
+          </div>
+          <div class="timeline-item stagger-5">
+            <div class="timeline-year">2002-2003</div>
+            <div class="timeline-text">Double champion consécutif et doublé Championnat-Coupe en 2003. Participation aux compétitions africaines.</div>
+          </div>
+          <div class="timeline-item stagger-6">
+            <div class="timeline-year">2008-2012</div>
+            <div class="timeline-text">Ère moderne avec 3 titres de champion et des parcours remarquables en Ligue des Champions CAF.</div>
+          </div>
+          <div class="timeline-item stagger-7">
+            <div class="timeline-year">2017-2021</div>
+            <div class="timeline-text">Renaissance et 26ème titre national. Le Djoliba confirme son statut de club le plus titré du Mali.</div>
+          </div>
+          <div class="timeline-item stagger-8">
+            <div class="timeline-year">2025-26</div>
+            <div class="timeline-text">Saison en cours — Le Djoliba vise un 27ème titre avec un effectif rajeuni et ambitieux.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legends -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-star"></i> Légendes du Club</div>
+        <div class="legends-grid">
+          <div class="legend-card">
+            <div class="legend-avatar">⭐</div>
+            <div class="legend-name">Salif Keïta</div>
+            <div class="legend-desc">« Le Ballon d'Or Africain » — Attaquant légendaire des années 60-70</div>
+          </div>
+          <div class="legend-card">
+            <div class="legend-avatar">⭐</div>
+            <div class="legend-name">Fantamady Keïta</div>
+            <div class="legend-desc">Capitaine emblématique — Leader de la décennie dorée</div>
+          </div>
+          <div class="legend-card">
+            <div class="legend-avatar">⭐</div>
+            <div class="legend-name">Mamadou « Capi » Keïta</div>
+            <div class="legend-desc">Milieu de terrain — Maître à jouer des années 2000</div>
+          </div>
+          <div class="legend-card">
+            <div class="legend-avatar">⭐</div>
+            <div class="legend-name">Seydou Keïta</div>
+            <div class="legend-desc">International malien — Formé au Djoliba, carrière mondiale</div>
+          </div>
+          <div class="legend-card">
+            <div class="legend-avatar">⭐</div>
+            <div class="legend-name">Moussa Coulibaly</div>
+            <div class="legend-desc">Défenseur de fer — Pilier de la défense pendant 12 saisons</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE 5 — FINANCES
+         ══════════════════════════════════════ -->
+    <section class="page-section" id="page-finances">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1><i class="fas fa-coins"></i> Finances</h1>
+          <p>Gestion financière — Saison 2025-26</p>
+        </div>
+      </div>
+
+      <div class="finance-kpi-grid">
+        <div class="finance-kpi">
+          <div class="f-icon"><i class="fas fa-wallet"></i></div>
+          <div class="f-value" style="color:var(--green-light)">450 000 000</div>
+          <div class="f-label">Budget Total (FCFA)</div>
+        </div>
+        <div class="finance-kpi">
+          <div class="f-icon"><i class="fas fa-arrow-trend-down"></i></div>
+          <div class="f-value" style="color:#FF6666">312 500 000</div>
+          <div class="f-label">Dépenses (FCFA)</div>
+        </div>
+        <div class="finance-kpi">
+          <div class="f-icon"><i class="fas fa-arrow-trend-up"></i></div>
+          <div class="f-value" style="color:#6BB5FF">385 000 000</div>
+          <div class="f-label">Revenus (FCFA)</div>
+        </div>
+        <div class="finance-kpi">
+          <div class="f-icon"><i class="fas fa-scale-balanced"></i></div>
+          <div class="f-value" style="color:var(--gold)">+72 500 000</div>
+          <div class="f-label">Solde (FCFA)</div>
+        </div>
+      </div>
+
+      <div class="row row-full" style="margin-bottom:28px">
+        <div class="card">
+          <div class="card-title"><i class="fas fa-chart-line"></i> Évolution Budget sur 6 mois</div>
+          <div class="chart-container">
+            <canvas id="financeLineChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fas fa-receipt"></i> Transactions Récentes</div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Montant (FCFA)</th>
+                <th>Date</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><i class="fas fa-arrow-down" style="color:#FF6666"></i> Dépense</td>
+                <td>Salaires joueurs — Juin 2026</td>
+                <td class="amount-negative">-18 500 000</td>
+                <td>01/06/2026</td>
+                <td><span class="status-badge status-paid">Payé</span></td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-arrow-down" style="color:#FF6666"></i> Dépense</td>
+                <td>Achat équipements (maillots + ballons)</td>
+                <td class="amount-negative">-4 200 000</td>
+                <td>28/05/2026</td>
+                <td><span class="status-badge status-paid">Payé</span></td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-arrow-up" style="color:var(--green-light)"></i> Revenu</td>
+                <td>Recettes match — Djoliba vs AS Bakaridjan</td>
+                <td class="amount-positive">+8 750 000</td>
+                <td>25/05/2026</td>
+                <td><span class="status-badge status-paid">Encaissé</span></td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-arrow-up" style="color:var(--green-light)"></i> Revenu</td>
+                <td>Sponsoring — Orange Mali</td>
+                <td class="amount-positive">+25 000 000</td>
+                <td>15/05/2026</td>
+                <td><span class="status-badge status-paid">Encaissé</span></td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-arrow-down" style="color:#FF6666"></i> Dépense</td>
+                <td>Déplacement — Match extérieur USFAS</td>
+                <td class="amount-negative">-2 800 000</td>
+                <td>10/05/2026</td>
+                <td><span class="status-badge status-paid">Payé</span></td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-arrow-up" style="color:var(--green-light)"></i> Revenu</td>
+                <td>Recettes match — Djoliba vs AS Nigelec</td>
+                <td class="amount-positive">+6 200 000</td>
+                <td>05/05/2026</td>
+                <td><span class="status-badge status-paid">Encaissé</span></td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-arrow-down" style="color:#FF6666"></i> Dépense</td>
+                <td>Salaires staff technique</td>
+                <td class="amount-negative">-5 400 000</td>
+                <td>01/05/2026</td>
+                <td><span class="status-badge status-paid">Payé</span></td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-arrow-down" style="color:#FF6666"></i> Dépense</td>
+                <td>Entretien stade & pelouse</td>
+                <td class="amount-negative">-3 100 000</td>
+                <td>28/04/2026</td>
+                <td><span class="status-badge status-pending">En attente</span></td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-arrow-up" style="color:var(--green-light)"></i> Revenu</td>
+                <td>Sponsoring — Sotelma-Malitel</td>
+                <td class="amount-positive">+15 000 000</td>
+                <td>20/04/2026</td>
+                <td><span class="status-badge status-paid">Encaissé</span></td>
+              </tr>
+              <tr>
+                <td><i class="fas fa-arrow-down" style="color:#FF6666"></i> Dépense</td>
+                <td>Frais médicaux — Ibrahim Sanogo</td>
+                <td class="amount-negative">-1 250 000</td>
+                <td>15/04/2026</td>
+                <td><span class="status-badge status-overdue">Impayé</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE 6 — INFIRMERIE
+         ══════════════════════════════════════ -->
+    <section class="page-section" id="page-infirmerie">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1><i class="fas fa-briefcase-medical"></i> Infirmerie</h1>
+          <p>Suivi médical des joueurs — 3 blessés actuellement</p>
+        </div>
+      </div>
+
+      <div class="injury-cards">
+        <div class="injury-card">
+          <div class="injury-header">
+            <div class="injury-avatar">IS</div>
+            <div class="injury-player-info">
+              <h4>Ibrahim Sanogo</h4>
+              <p>Défenseur — N°4 — 29 ans</p>
+            </div>
+          </div>
+          <div class="injury-details">
+            <div class="injury-detail-item">
+              <span class="label">Type de blessure</span>
+              <span class="value">Rupture ligament croisé (genou gauche)</span>
+            </div>
+            <div class="injury-detail-item">
+              <span class="label">Date de blessure</span>
+              <span class="value">12 Avril 2026</span>
+            </div>
+            <div class="injury-detail-item">
+              <span class="label">Retour estimé</span>
+              <span class="value">Septembre 2026</span>
+            </div>
+            <div class="injury-detail-item">
+              <span class="label">Durée d'absence</span>
+              <span class="value">~5 mois</span>
+            </div>
+          </div>
+          <div class="recovery-progress">
+            <div class="progress-header">
+              <span>Récupération</span>
+              <span style="color:#FF6666">35%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill low" style="width:35%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="injury-card">
+          <div class="injury-header">
+            <div class="injury-avatar">BS</div>
+            <div class="injury-player-info">
+              <h4>Bakary Sanogo</h4>
+              <p>Milieu — N°17 — 23 ans</p>
+            </div>
+          </div>
+          <div class="injury-details">
+            <div class="injury-detail-item">
+              <span class="label">Type de blessure</span>
+              <span class="value">Entorse cheville droite</span>
+            </div>
+            <div class="injury-detail-item">
+              <span class="label">Date de blessure</span>
+              <span class="value">28 Mai 2026</span>
+            </div>
+            <div class="injury-detail-item">
+              <span class="label">Retour estimé</span>
+              <span class="value">25 Juin 2026</span>
+            </div>
+            <div class="injury-detail-item">
+              <span class="label">Durée d'absence</span>
+              <span class="value">~4 semaines</span>
+            </div>
+          </div>
+          <div class="recovery-progress">
+            <div class="progress-header">
+              <span>Récupération</span>
+              <span style="color:var(--gold)">65%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill mid" style="width:65%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="injury-card">
+          <div class="injury-header">
+            <div class="injury-avatar">BK</div>
+            <div class="injury-player-info">
+              <h4>Bourama Kouyaté</h4>
+              <p>Attaquant — N°26 — 26 ans</p>
+            </div>
+          </div>
+          <div class="injury-details">
+            <div class="injury-detail-item">
+              <span class="label">Type de blessure</span>
+              <span class="value">Élongation ischio-jambiers</span>
+            </div>
+            <div class="injury-detail-item">
+              <span class="label">Date de blessure</span>
+              <span class="value">02 Juin 2026</span>
+            </div>
+            <div class="injury-detail-item">
+              <span class="label">Retour estimé</span>
+              <span class="value">20 Juin 2026</span>
+            </div>
+            <div class="injury-detail-item">
+              <span class="label">Durée d'absence</span>
+              <span class="value">~2.5 semaines</span>
+            </div>
+          </div>
+          <div class="recovery-progress">
+            <div class="progress-header">
+              <span>Récupération</span>
+              <span style="color:var(--green-light)">80%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill high" style="width:80%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Injury History -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-clipboard-list"></i> Historique des blessures — Saison 2025-26</div>
+        <div class="table-container">
+          <table class="injury-history-table">
+            <thead>
+              <tr>
+                <th>Joueur</th>
+                <th>Blessure</th>
+                <th>Date</th>
+                <th>Durée</th>
+                <th>Sévérité</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ibrahim Sanogo</td>
+                <td>Rupture ligament croisé</td>
+                <td>12/04/2026</td>
+                <td>5 mois</td>
+                <td><span class="severity-badge severity-high">Grave</span></td>
+                <td><span class="status-badge status-overdue">En cours</span></td>
+              </tr>
+              <tr>
+                <td>Bakary Sanogo</td>
+                <td>Entorse cheville</td>
+                <td>28/05/2026</td>
+                <td>4 semaines</td>
+                <td><span class="severity-badge severity-mid">Modérée</span></td>
+                <td><span class="status-badge status-pending">En cours</span></td>
+              </tr>
+              <tr>
+                <td>Bourama Kouyaté</td>
+                <td>Élongation ischio-jambiers</td>
+                <td>02/06/2026</td>
+                <td>2.5 sem.</td>
+                <td><span class="severity-badge severity-low">Légère</span></td>
+                <td><span class="status-badge status-pending">En cours</span></td>
+              </tr>
+              <tr>
+                <td>Moussa Sidibé</td>
+                <td>Contusion au mollet</td>
+                <td>15/02/2026</td>
+                <td>10 jours</td>
+                <td><span class="severity-badge severity-low">Légère</span></td>
+                <td><span class="status-badge status-paid">Guéri</span></td>
+              </tr>
+              <tr>
+                <td>Youssouf Coulibaly</td>
+                <td>Douleur musculaire cuisse</td>
+                <td>20/01/2026</td>
+                <td>2 semaines</td>
+                <td><span class="severity-badge severity-low">Légère</span></td>
+                <td><span class="status-badge status-paid">Guéri</span></td>
+              </tr>
+              <tr>
+                <td>Cheick Koné</td>
+                <td>Entorse genou droit</td>
+                <td>05/12/2025</td>
+                <td>6 semaines</td>
+                <td><span class="severity-badge severity-mid">Modérée</span></td>
+                <td><span class="status-badge status-paid">Guéri</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE 7 — PARAMÈTRES
+         ══════════════════════════════════════ -->
+    <section class="page-section" id="page-parametres">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1><i class="fas fa-cog"></i> Paramètres</h1>
+          <p>Configuration du tableau de bord</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-section">
+          <h3><i class="fas fa-user-shield"></i> Profil Administrateur</h3>
+          <div class="setting-item">
+            <div class="setting-label">Nom complet</div>
+            <input class="setting-input" type="text" value="Admin Djoliba">
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">Email</div>
+            <input class="setting-input" type="email" value="admin@djoliba-ac.ml">
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">Rôle</div>
+            <input class="setting-input" type="text" value="Directeur Sportif" readonly>
+          </div>
+          <button class="btn-save" onclick="alert('✅ Profil mis à jour avec succès !')">
+            <i class="fas fa-save"></i> Sauvegarder le profil
+          </button>
+        </div>
+
+        <div class="settings-section">
+          <h3><i class="fas fa-bell"></i> Notifications</h3>
+          <div class="setting-item">
+            <div class="setting-label">
+              Alertes matchs
+              <small>Notification avant chaque match</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              Alertes blessures
+              <small>Mise à jour des joueurs blessés</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              Rapports financiers
+              <small>Résumé financier hebdomadaire</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              Notifications email
+              <small>Recevoir les alertes par email</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3><i class="fas fa-palette"></i> Apparence</h3>
+          <div class="setting-item">
+            <div class="setting-label">
+              Mode sombre
+              <small>Thème sombre activé par défaut</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              Animations
+              <small>Effets visuels et transitions</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">Langue</div>
+            <select class="setting-input" style="width:160px">
+              <option selected>Français</option>
+              <option>English</option>
+              <option>Bambara</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3><i class="fas fa-database"></i> Données & Sauvegarde</h3>
+          <div class="setting-item">
+            <div class="setting-label">
+              Sauvegarde automatique
+              <small>Backup quotidien des données</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              Dernière sauvegarde
+              <small>15 Juin 2026 à 23:00</small>
+            </div>
+            <button class="btn-sm btn-view" onclick="alert('💾 Sauvegarde en cours...')">Sauvegarder</button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              Exporter les données
+              <small>Format CSV ou JSON</small>
+            </div>
+            <button class="btn-sm btn-edit" onclick="alert('📁 Export des données en cours...')">Exporter</button>
+          </div>
+          <button class="btn-save" onclick="alert('✅ Paramètres sauvegardés avec succès !')" style="margin-top:30px">
+            <i class="fas fa-save"></i> Sauvegarder les paramètres
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Main JS -->
+<script src="script.js"></script>
+</body>
+</html>
